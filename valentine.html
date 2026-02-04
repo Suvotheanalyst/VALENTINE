@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffb6c1, #ffe6eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    background: rgba(255,255,255,0.92);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+h1 {
+    color: #d6336c;
+    font-size: 32px;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+}
+
+#no {
+    background: #ccc;
+    color: #333;
+    position: fixed;   /* 🔥 REQUIRED */
+}
+
+/* Floating hearts */
+.heart, .flower {
+    position: absolute;
+    font-size: 26px;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+#loveText {
+    display: none;
+    font-size: 30px;
+    color: #d6336c;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+/* Floating items */
+.heart, .petal {
+    position: fixed;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.petal {
+    font-size: 34px;                 /* 🔥 bigger */
+    filter: drop-shadow(0 0 6px rgba(200, 0, 0, 0.6));
+    opacity: 0.9;
+}
+
+/* Sparkle glow */
+.sparkle {
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.6; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1.1); }
+}
+
+/* Directions */
+.from-top    { animation-name: fallDown; }
+.from-bottom { animation-name: riseUp; }
+.from-left   { animation-name: moveRight; }
+.from-right  { animation-name: moveLeft; }
+
+@keyframes fallDown {
+    from { transform: translateY(-10vh); }
+    to   { transform: translateY(110vh); }
+}
+@keyframes riseUp {
+    from { transform: translateY(110vh); }
+    to   { transform: translateY(-10vh); }
+}
+@keyframes moveRight {
+    from { transform: translateX(-10vw); }
+    to   { transform: translateX(110vw); }
+}
+@keyframes moveLeft {
+    from { transform: translateX(110vw); }
+    to   { transform: translateX(-10vw); }
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(-45deg, #ffb6c1, #ffd1dc, #ffe6eb, #ffc0cb);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#nameReveal {
+    display: none;
+    font-size: 42px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #ff2f6e;
+    text-shadow: 0 0 10px #ff7aa8, 0 0 20px #ff4d88;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.08); opacity: 1; }
+}
+
+.burst {
+    position: fixed;
+    font-size: 22px;
+    pointer-events: none;
+    animation: burstAnim 1.2s ease-out forwards;
+}
+
+@keyframes burstAnim {
+    from { transform: scale(1); opacity: 1; }
+    to   { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>You make my heart smile 🌸</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="startLove()">Yes 💘</button>
+		
+        <button id="no" onmouseover="moveNo()">No 💔</button>
+    </div>
+
+    <div id="loveText">I Love You too! ❤️🌹</div>
+	<div id="nameReveal">💖 TANUSREE 💖</div>
+</div>
+
+
+
+
+
+<script>
+function moveNo() {
+    const noBtn = document.getElementById("no");
+
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* Make it impossible to click (desktop + mobile) */
+const noBtn = document.getElementById("no");
+["mouseover", "touchstart", "pointerdown"].forEach(event => {
+    noBtn.addEventListener(event, moveNo);
+});
+
+let rainInterval;
+let music;
+
+/* START LOVE */
+function startLove() {
+    document.querySelector(".buttons").style.display = "none";
+    document.getElementById("loveText").style.display = "block";
+	
+	// Show name
+	document.getElementById("nameReveal").style.display = "block";
+	
+	// Pause animation after 5 sec
+	setTimeout(() => {
+		document.body.classList.add("pause");
+	}, 5000);
+
+	
+
+    // Start background music
+    if (!music) {
+        music = new Audio("https://cdn.freesound.org/previews/626/626891_1648176-lq.mp3");
+        music.loop = true;
+        music.volume = 0.4;
+        music.play();
+    }
+
+    // Endless rain
+    rainInterval = setInterval(() => {
+        for (let i = 0; i < 6; i++) {
+            spawn("❤️");
+            spawn("🌹");
+        }
+    }, 400);
+}
+
+/* SPAWN HEARTS & ROSE PETALS */
+function spawn(symbol) {
+    const el = document.createElement("div");
+
+    el.className = symbol === "❤️" ? "heart sparkle" : "petal sparkle";
+    el.innerHTML = symbol;
+
+    // RANDOM POSITION ANYWHERE (fixes empty zones)
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.top  = Math.random() * 100 + "vh";
+
+    // RANDOM DIRECTION
+    const directions = ["fallDown", "riseUp", "moveLeft", "moveRight"];
+    const dir = directions[Math.floor(Math.random() * directions.length)];
+    el.style.animationName = dir;
+
+    // Slow romantic speed
+    el.style.animationDuration = (14 + Math.random() * 10) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 30000);
+}
+
+
+
+document.addEventListener("click", e => {
+    for (let i = 0; i < 12; i++) {
+        const heart = document.createElement("div");
+        heart.className = "burst";
+        heart.innerHTML = "❤️";
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        heart.style.setProperty("--x", (Math.random()*200-100)+"px");
+        heart.style.setProperty("--y", (Math.random()*200-100)+"px");
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+    }
+});
+
+
+</script>
+
+</body>
+</html>
